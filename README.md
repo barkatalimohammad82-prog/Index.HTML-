@@ -4,3 +4,324 @@
 .Creative create
 .creaGit Marge
 AdaptML (Adaptive Markup Language) is an open-source language designed to simplify web development. It includes a parser, AST, compiler, and runtime to help developers build structured, flexible, and modern web applications.
+mohammad123.github.io
+1.1 What is AdaptML?
+AdaptML stands for Adaptive Markup Language. It is a custom, open-source markup language designed to make web development simple, powerful, structured, and developer-friendly.
+AdaptML uses its own .aml file format and can be compiled into standard web technologies such as HTML, CSS, and JavaScript.
+1.2 Main Purpose
+The main purpose of AdaptML is to provide developers with a simple language for creating modern and adaptive web applications.
+Its goals are:
+Simple and readable syntax.
+Developer-friendly coding.
+Custom tags and elements.
+Reusable components.
+Dynamic web applications.
+Animation support.
+Responsive web design.
+HTML, CSS, and JavaScript compilation.
+1.3 AdaptML Version
+Property
+Details
+Name
+AdaptML
+Full Name
+Adaptive Markup Language
+Version
+9.0.0-Beta.3
+File Extension
+.aml
+Language Type
+Custom Markup Language
+Architecture
+Lexer, Parser, AST, Compiler
+Output
+HTML, CSS, JavaScript
+License
+MIT (if released under MIT)
+Status
+Beta
+1.4 Basic AdaptML Syntax
+Example:
+<adaptml version="9.0.0-beta.3">
+
+    <app name="AdaptML">
+
+        <heading>
+            Welcome to AdaptML
+        </heading>
+
+        <text>
+            Adaptive Markup Language
+        </text>
+
+        <button>
+            Get Started
+        </button>
+
+    </app>
+
+</adaptml>
+1.5 Basic AdaptML Tags
+Tag
+Purpose
+<adaptml>
+Main language root
+<app>
+Application container
+<head>
+Document information
+<title>
+Application title
+<heading>
+Heading element
+<text>
+Text element
+<button>
+Button element
+<image>
+Image element
+<style>
+Styling
+<script>
+JavaScript
+<animation>
+Animation
+<router>
+Navigation
+These are proposed AdaptML tags; their compiler implementation defines their actual behavior.
+1.6 AdaptML Compiler Architecture
+AdaptML follows this compilation pipeline:
+       AdaptML Source
+             |
+             v
+         AML Lexer
+             |
+             v
+         AML Parser
+             |
+             v
+           AST
+             |
+             v
+       AML Compiler
+             |
+             v
+         AdaptCore
+             |
+             v
+       HTML + CSS + JS
+             |
+             v
+        Web Browser
+1.7 AdaptML Core Components
+1. Lexer.js
+Converts AdaptML source code into tokens.
+2. Parser.js
+Reads tokens and checks the language structure.
+3. AST.js
+Creates an Abstract Syntax Tree.
+4. Compiler.js
+Converts the AST into web code.
+5. runtime.js
+Handles runtime functionality.
+6. Router.js
+Manages application navigation.
+1.8 Example Output
+AdaptML source:
+  https://www.ChremoBeta.com
+<adaptml>
+    <app>
+        <heading>Hello World</heading>
+        <text>My first AdaptML application.</text>
+    </app>
+</adaptml>
+Expected HTML output:
+HTML
+<div>
+    <h1>Hello World</h1>
+    <p>My first AdaptML application.</p>
+</div>
+1.9 Benefits of AdaptML
+Easy to learn.
+Simple syntax.
+Custom language structure.
+Extensible architecture.
+Web application development.
+Compiler-based output.
+Open-source development.
+1.10 Chapter 1 Summary
+AdaptML v9.0.0-Beta.3 is a custom Adaptive Markup Language project intended to simplify structured web development. Its architecture uses a Lexer, Parser, AST, Compiler, and Runtime to transform .aml source code into browser-compatible output.
+2.1 Introduction
+AdaptML (Adaptive Markup Language) uses a structured, XML-inspired syntax for creating web applications.
+It allows developers to write readable code using custom tags, attributes, elements, and nested structures.
+The standard file extension is .aml.
+2.2 Basic Document Structure
+Every AdaptML document starts with the <adaptml> root element.
+Example:
+<adaptml version="9.0.0-beta.3">
+
+    <app name="MyApplication">
+
+        <head>
+            <title>My First AdaptML App</title>
+        </head>
+
+        <body>
+            <heading>Hello World</heading>
+            <text>Welcome to AdaptML.</text>
+        </body>
+
+    </app>
+
+</adaptml>
+2.3 Root Element
+The root element is the main container of an AdaptML document.
+Syntax:
+<adaptml version="9.0.0-beta.3">
+
+    <!-- Application code -->
+
+</adaptml>
+Rules:
+Every document must have one root element.
+The root element is <adaptml>.
+The version attribute identifies the language version.
+All application elements belong inside the root.
+2.4 Application Element
+The <app> element defines the application.
+Example:
+<app
+    name="AdaptML"
+    type="WebApplication"
+    version="9.0.0-beta.3">
+
+    <heading>Welcome</heading>
+
+</app>
+Attributes:
+Attribute
+Description
+name
+Application name
+type
+Application type
+version
+Application version
+2.5 Elements and Tags
+AdaptML uses opening and closing tags.
+Example:
+<heading>
+    Welcome to AdaptML
+</heading>
+Here:
+<heading> is the opening tag.
+Welcome to AdaptML is the content.
+</heading> is the closing tag.
+2.6 Attributes
+Attributes provide additional information to elements.
+Example:
+<text
+    id="intro"
+    class="description"
+    style="color: blue">
+
+    Learn AdaptML
+
+</text>
+Common attributes:
+Attribute
+Purpose
+id
+Unique element identifier
+class
+CSS class
+style
+Inline styling
+name
+Element name
+type
+Element type
+value
+Element value
+2.7 Nested Elements
+An element inside another element is called a nested element.
+Example:
+<app name="MyApp">
+
+    <section>
+
+        <heading>About AdaptML</heading>
+
+        <text>
+            A custom markup language.
+        </text>
+
+    </section>
+
+</app>
+2.8 Comments
+Comments help developers explain their code.
+Example:
+<!-- This is an AdaptML comment -->
+
+<heading>Hello World</heading>
+Comments should not appear in the generated HTML unless explicitly configured.
+2.9 Self-Closing Elements
+Some elements do not need separate closing tags.
+Example:
+<image src="logo.png" alt="AdaptML Logo" />
+
+<break />
+The parser should recognize self-closing elements.
+2.10 Case Sensitivity
+AdaptML should use consistent lowercase tag names.
+Correct:
+<heading>Hello</heading>
+Avoid:
+<HEADING>Hello</HEADING>
+2.11 AdaptML File Structure
+A suggested project structure:
+AdaptML/
+│
+├── src/
+│   ├── Lexer.js
+│   ├── Parser.js
+│   ├── AST.js
+│   ├── Compiler.js
+│   └── runtime.js
+│
+├── bin/
+│   └── adaptml.js
+│
+├── examples/
+│   └── hello.aml
+│
+├── dist/
+│   ├── index.html
+│   └── app.js
+│
+├── package.json
+└── README.md
+2.12 Syntax Rules
+The basic AdaptML syntax rules are:
+Use one root <adaptml> element.
+Use properly nested elements.
+Close every non-self-closing tag.
+Put attributes inside opening tags.
+Use quotation marks around attribute values.
+Use comments for documentation.
+Keep tag names consistent.
+Use valid XML-style syntax.
+2.13 Chapter 2 Summary
+In this chapter, we learned:
+AdaptML document structure.
+Root elements.
+Application elements.
+Tags and attributes.
+Nested elements.
+Comments.
+Self-closing elements.
+Case sensitivity.
+Project folder structure.
+Basic syntax rules.
+google
