@@ -414,3 +414,103 @@ Classes and IDs.
 Comments.
 Lexer, Parser, AST, Compiler, and Runtime.
 HTML output generation.
+4.1 Introduction
+The Lexer is the first major component of the AdaptML compiler. Its main responsibility is to read AdaptML source code and convert it into smaller meaningful units called Tokens.
+A Lexer helps the compiler understand the structure of the source code.
+4.2 What Is a Lexer?
+A Lexer is a program that reads source code character by character and identifies:
+Tags
+Attributes
+Attribute values
+Text content
+Symbols
+Keywords
+4.3 AdaptML Source Code
+Example:
+<adaptml version="9.0.0-beta.3">
+    <app name="AdaptML">
+        <heading>Hello AdaptML</heading>
+        <text>Welcome to AdaptML!</text>
+    </app>
+</adaptml>
+4.4 Lexer Output
+The Lexer converts the source code into tokens.
+Example:
+[
+  { type: "TAG_OPEN", value: "adaptml" },
+  { type: "ATTRIBUTE", value: "version" },
+  { type: "STRING", value: "9.0.0-beta.3" },
+  { type: "TAG_OPEN", value: "app" },
+  { type: "ATTRIBUTE", value: "name" },
+  { type: "STRING", value: "AdaptML" },
+  { type: "TAG_OPEN", value: "heading" },
+  { type: "TEXT", value: "Hello AdaptML" },
+  { type: "TAG_CLOSE", value: "heading" }
+]
+This is a simplified example of Lexer output.
+4.5 Lexer Responsibilities
+The AdaptML Lexer performs the following tasks:
+Reads source code.
+Identifies opening and closing tags.
+Recognizes attributes.
+Extracts string values.
+Identifies text content.
+Detects invalid characters.
+Generates tokens for the Parser.
+4.6 Lexer JavaScript Example
+File: Lexer.js
+export class Lexer {
+    constructor(input) {
+        this.input = input;
+        this.position = 0;
+        this.tokens = [];
+    }
+
+    tokenize() {
+        const regex =
+            /<\/?[\w-]+|[\w-]+(?==)|"[^"]*"|>|\/>|[^<>\s]+/g;
+
+        let match;
+
+        while ((match = regex.exec(this.input)) !== null) {
+            this.tokens.push(match[0]);
+        }
+
+        return this.tokens;
+    }
+}
+4.7 Lexer and Parser Connection
+The AdaptML compiler follows this process:
+AdaptML Source Code
+        |
+        v
+      Lexer
+        |
+        v
+      Tokens
+        |
+        v
+      Parser
+        |
+        v
+       AST
+        |
+        v
+     Compiler
+        |
+        v
+    HTML + JavaScript
+        |
+        v
+      Runtime
+4.8 Advantages of the Lexer
+Makes source code easier to understand.
+Separates code into meaningful tokens.
+Helps detect syntax errors.
+Makes parsing easier.
+Improves compiler organization.
+4.9 Chapter Summary
+The Lexer is the first stage of the AdaptML compiler. It transforms raw AdaptML source code into tokens that the Parser can understand.
+Key Concept:
+Source Code → Lexer → Tokens
+www.github.com/Mohammad123.io/Adaptml 
