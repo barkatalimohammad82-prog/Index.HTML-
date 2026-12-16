@@ -128,7 +128,7 @@ Handles runtime functionality.
 Manages application navigation.
 1.8 Example Output
 AdaptML source:
-  https://www.ChremoBeta.com
+  https://www.Chremo9Beta.com
 <adaptml>
     <app>
         <heading>Hello World</heading>
@@ -513,4 +513,870 @@ Improves compiler organization.
 The Lexer is the first stage of the AdaptML compiler. It transforms raw AdaptML source code into tokens that the Parser can understand.
 Key Concept:
 Source Code → Lexer → Tokens
-www.github.com/Mohammad123.io/Adaptml 
+www.github.com/Mohammad123.io/Adaptml
+AdaptML — Adaptive Markup Language
+Chapters 5–40
+Version: 9.0.0-beta.3
+Language Type: Custom Adaptive Markup Language
+Output: HTML, CSS and JavaScript
+---
+Chapter 5: Understanding the AdaptML Parser
+5.1 Introduction
+The Parser is the second major component of the AdaptML compiler.
+It receives tokens from the Lexer and analyzes their syntax and structure.
+5.2 Parser Responsibilities
+Read Lexer tokens.
+Identify opening and closing tags.
+Check attributes.
+Organize elements.
+Detect syntax errors.
+Generate an Abstract Syntax Tree.
+5.3 Parser Example
+export class Parser {
+    constructor(tokens) {
+        this.tokens = tokens;
+        this.position = 0;
+    }
+
+    parse() {
+        return {
+            type: "Program",
+            body: this.tokens
+        };
+    }
+}
+
+5.4 Summary
+The Parser converts tokens into a structured representation that the compiler can process.
+---
+Chapter 6: Abstract Syntax Tree (AST)
+6.1 Introduction
+AST stands for Abstract Syntax Tree.
+It represents the logical structure of AdaptML source code.
+6.2 AST Node Types
+AdaptML can use these node types:
+DocumentNode
+ElementNode
+TextNode
+AttributeNode
+ExpressionNode
+6.3 AST Example
+class DocumentNode {
+    constructor(children = []) {
+        this.type = "Document";
+        this.children = children;
+    }
+}
+
+class ElementNode {
+    constructor(name, attributes = {}, children = []) {
+        this.type = "Element";
+        this.name = name;
+        this.attributes = attributes;
+        this.children = children;
+    }
+}
+
+class TextNode {
+    constructor(value) {
+        this.type = "Text";
+        this.value = value;
+    }
+}
+
+6.4 Summary
+The AST organizes source code into a tree structure for compilation.
+---
+Chapter 7: Understanding the AdaptML Compiler
+7.1 Introduction
+The Compiler transforms the parsed AdaptML structure into web-compatible output.
+7.2 Compiler Responsibilities
+Process the AST.
+Convert AdaptML elements into HTML.
+Generate JavaScript.
+Handle attributes.
+Report compilation errors.
+Prepare runtime output.
+7.3 Compiler Pipeline
+AdaptML Source
+      |
+     Lexer
+      |
+     Parser
+      |
+     AST
+      |
+   Compiler
+      |
+ HTML + CSS + JS
+
+7.4 Summary
+The Compiler connects AdaptML source code with browser technologies.
+---
+Chapter 8: AdaptML Syntax Fundamentals
+8.1 Introduction
+Syntax defines the rules for writing valid AdaptML code.
+8.2 Basic Structure
+<adaptml version="9.0.0-beta.3">
+    <app name="My Application">
+        <heading>Hello World</heading>
+        <text>Welcome to AdaptML.</text>
+    </app>
+</adaptml>
+
+8.3 Syntax Rules
+Use valid element names.
+Close non-void elements.
+Use quotation marks for string attributes.
+Maintain correct element nesting.
+Use valid attribute values.
+8.4 Summary
+Syntax provides a consistent structure for AdaptML applications.
+---
+Chapter 9: Elements and Tags
+9.1 Introduction
+Elements are the building blocks of AdaptML applications.
+9.2 Common Elements
+AdaptML Element	HTML Output
+adaptml	html
+app	div
+heading	h1
+text	p
+button	button
+main	main
+header	header
+9.3 Example
+<app name="Example">
+    <heading>My Website</heading>
+    <text>My first AdaptML project.</text>
+    <button>Click Me</button>
+</app>
+
+9.4 Summary
+Elements organize content and define application structure.
+---
+Chapter 10: Attributes and Properties
+10.1 Introduction
+Attributes provide additional information about elements.
+10.2 Common Attributes
+id
+class
+name
+style
+title
+href
+src
+type
+10.3 Example
+<app id="main-app" class="container">
+    <heading class="title">AdaptML</heading>
+</app>
+
+10.4 Summary
+Attributes control element identification, appearance, and behavior.
+---
+Chapter 11: Text and Content Management
+11.1 Introduction
+Text elements display information inside an application.
+11.2 Example
+<app>
+    <heading>Welcome</heading>
+    <text>AdaptML makes web development structured.</text>
+</app>
+
+11.3 Content Types
+Plain text
+Headings
+Paragraphs
+Labels
+Dynamic content
+11.4 Summary
+Content management makes applications readable and organized.
+---
+Chapter 12: AdaptML and HTML Integration
+12.1 Introduction
+AdaptML can compile its custom elements into standard HTML.
+12.2 Example
+AdaptML:
+<app>
+    <heading>Hello AdaptML</heading>
+    <text>Welcome!</text>
+</app>
+
+Generated HTML:
+<div>
+    <h1>Hello AdaptML</h1>
+    <p>Welcome!</p>
+</div>
+
+12.3 Benefits
+Browser compatibility.
+Search engine accessibility.
+Standard HTML output.
+Easy integration with existing websites.
+12.4 Summary
+HTML is the primary structural output technology for AdaptML.
+---
+Chapter 13: CSS Styling Integration
+13.1 Introduction
+CSS controls the visual appearance of AdaptML applications.
+13.2 Example
+<app class="container">
+    <heading class="title">AdaptML</heading>
+</app>
+
+CSS:
+.container {
+    padding: 20px;
+    background: #111827;
+}
+
+.title {
+    color: white;
+    text-align: center;
+}
+
+13.3 CSS Features
+Colors
+Fonts
+Borders
+Backgrounds
+Layouts
+Animations
+13.4 Summary
+CSS makes AdaptML applications visually attractive.
+---
+Chapter 14: JavaScript Integration
+14.1 Introduction
+JavaScript adds interactive functionality to AdaptML applications.
+14.2 Example
+function showMessage() {
+    alert("Welcome to AdaptML!");
+}
+
+HTML output:
+<button onclick="showMessage()">
+    Click Me
+</button>
+
+14.3 JavaScript Features
+Events
+Functions
+Variables
+Objects
+Arrays
+Application logic
+14.4 Summary
+JavaScript provides dynamic application behavior.
+---
+Chapter 15: Event Handling
+15.1 Introduction
+Events allow applications to respond to user actions.
+15.2 Common Events
+click
+input
+change
+submit
+mouseover
+keydown
+15.3 Example
+<button id="hello">Click Me</button>
+
+<script>
+document.getElementById("hello")
+    .addEventListener("click", () => {
+        alert("Hello from AdaptML!");
+    });
+</script>
+
+15.4 Summary
+Event handling makes applications interactive.
+---
+Chapter 16: Conditional Logic
+16.1 Introduction
+Conditional logic allows applications to make decisions.
+16.2 Example
+const age = 20;
+
+if (age >= 18) {
+    console.log("Adult");
+} else {
+    console.log("Minor");
+}
+
+16.3 AdaptML Concept
+A future AdaptML conditional element could look like:
+<if condition="isLoggedIn">
+    <text>Welcome Back!</text>
+</if>
+
+This requires conditional-expression support in the compiler and runtime.
+16.4 Summary
+Conditions control which content or operations execute.
+---
+Chapter 17: Loops and Repetition
+17.1 Introduction
+Loops repeat operations or generate repeated content.
+17.2 JavaScript Example
+for (let i = 1; i <= 5; i++) {
+    console.log(i);
+}
+
+17.3 AdaptML Concept
+<for each="item" in="items">
+    <text>{{item}}</text>
+</for>
+
+This syntax requires loop support in the AdaptML compiler.
+17.4 Summary
+Loops reduce repetitive code and support dynamic content generation.
+---
+Chapter 18: Variables and Data
+18.1 Introduction
+Variables store information that applications can use.
+18.2 JavaScript Example
+const appName = "AdaptML";
+let version = "9.0.0-beta.3";
+
+console.log(appName);
+console.log(version);
+
+18.3 Data Types
+String
+Number
+Boolean
+Array
+Object
+Null
+Undefined
+18.4 Summary
+Variables and data types help manage application information.
+---
+Chapter 19: Functions and Methods
+19.1 Introduction
+Functions are reusable blocks of code.
+19.2 Example
+function welcome() {
+    return "Welcome to AdaptML!";
+}
+
+console.log(welcome());
+
+19.3 Function Benefits
+Reusability
+Organization
+Maintainability
+Reduced duplication
+19.4 Summary
+Functions make AdaptML applications easier to develop and maintain.
+---
+Chapter 20: AdaptML Runtime
+20.1 Introduction
+The Runtime is responsible for executing and managing compiled application behavior in the browser.
+20.2 Runtime Responsibilities
+Initialize applications.
+Load generated JavaScript.
+Manage events.
+Handle application state.
+Connect application components.
+Report runtime errors.
+20.3 Runtime Example
+export function startAdaptML() {
+    console.log("AdaptML Runtime Started");
+}
+
+startAdaptML();
+
+20.4 Summary
+The Runtime provides the execution environment for compiled applications.
+---
+Chapter 21: Routing System
+21.1 Introduction
+Routing manages navigation between application pages.
+21.2 Example Routes
+/
+ /about
+ /contact
+ /settings
+
+21.3 Simple JavaScript Router
+function navigate(path) {
+    history.pushState({}, "", path);
+    console.log("Current route:", path);
+}
+
+navigate("/about");
+
+21.4 Summary
+Routing helps organize multi-page and single-page applications.
+---
+Chapter 22: Context Management
+22.1 Introduction
+Context management provides shared information to different application components.
+22.2 Example
+const context = {
+    appName: "AdaptML",
+    version: "9.0.0-beta.3",
+    status: "beta"
+};
+
+console.log(context.appName);
+
+22.3 Context Features
+Shared data
+Application configuration
+Component information
+Runtime settings
+22.4 Summary
+Context management helps applications share information.
+---
+Chapter 23: API Integration
+23.1 Introduction
+An API allows different software systems to communicate.
+23.2 Example
+async function getData() {
+    const response = await fetch(
+        "https://jsonplaceholder.typicode.com/posts/1"
+    );
+
+    const data = await response.json();
+
+    console.log(data);
+}
+
+23.3 API Features
+GET requests
+POST requests
+JSON data
+Authentication
+Error handling
+23.4 Summary
+API integration connects AdaptML applications with external services.
+---
+Chapter 24: Error Handling
+24.1 Introduction
+Error handling identifies and manages problems in applications.
+24.2 Error Categories
+Lexer errors
+Parser errors
+Compiler errors
+Runtime errors
+API errors
+24.3 Example
+try {
+    const result = 10 / 2;
+    console.log(result);
+} catch (error) {
+    console.error("Application Error:", error);
+}
+
+24.4 Summary
+Error handling improves application reliability and debugging.
+---
+Chapter 25: Debugging Tools
+25.1 Introduction
+Debugging is the process of finding and fixing programming errors.
+25.2 Useful Tools
+Browser Developer Tools
+Console
+Network Inspector
+Source Inspector
+Breakpoints
+25.3 Debugging Example
+console.log("AdaptML Debug Mode");
+
+const version = "9.0.0-beta.3";
+
+console.log("Version:", version);
+
+25.4 Summary
+Debugging helps developers understand and correct problems.
+---
+Chapter 26: AdaptML CLI
+26.1 Introduction
+CLI stands for Command Line Interface.
+It allows developers to use AdaptML through terminal commands.
+26.2 Example Commands
+adaptml version
+adaptml build examples/hello.aml
+adaptml help
+
+These commands require a working AdaptML CLI implementation.
+26.3 CLI Responsibilities
+Build applications.
+Display version information.
+Validate source files.
+Show error messages.
+Generate output files.
+26.4 Summary
+The CLI makes AdaptML development easier through terminal commands.
+---
+Chapter 27: Project Structure
+27.1 Introduction
+A project structure organizes the files and folders of an AdaptML application.
+27.2 Recommended Structure
+adaptml/
+│
+├── bin/
+│   └── adaptml.js
+│
+├── src/
+│   ├── Lexer.js
+│   ├── Parser.js
+│   ├── AST.js
+│   ├── Compiler.js
+│   ├── Router.js
+│   ├── API.js
+│   └── runtime.js
+│
+├── examples/
+│   └── hello.aml
+│
+├── dist/
+│
+├── package.json
+└── README.md
+
+27.3 Summary
+A clear project structure improves development and maintenance.
+---
+Chapter 28: AdaptML Code Editor
+28.1 Introduction
+A code editor provides an environment for writing and editing AdaptML source code.
+28.2 Editor Features
+Syntax highlighting
+Code formatting
+Error detection
+Autocomplete
+File management
+Live preview
+28.3 Example Editor Interface
+<textarea id="editor">
+<adaptml>
+    <app>
+        <heading>Hello AdaptML</heading>
+    </app>
+</adaptml>
+</textarea>
+
+<button onclick="runCode()">Run</button>
+
+28.4 Summary
+The AdaptML Editor helps developers create and test applications.
+---
+Chapter 29: Live Preview System
+29.1 Introduction
+Live Preview displays application output while developers edit their source code.
+29.2 Basic Example
+<textarea id="code">
+<h1>Hello AdaptML</h1>
+</textarea>
+
+<iframe id="preview"></iframe>
+
+<script>
+function updatePreview() {
+    const code = document.getElementById("code").value;
+
+    document.getElementById("preview").srcdoc = code;
+}
+</script>
+
+29.3 Features
+Real-time preview
+HTML rendering
+Testing environment
+Error inspection
+29.4 Summary
+Live Preview makes development faster and easier.
+---
+Chapter 30: Responsive Web Design
+30.1 Introduction
+Responsive design allows applications to work on different screen sizes.
+30.2 Example
+.container {
+    width: 100%;
+    padding: 20px;
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 10px;
+    }
+}
+
+30.3 Supported Devices
+Mobile phones
+Tablets
+Laptops
+Desktop computers
+30.4 Summary
+Responsive design improves the user experience across devices.
+---
+Chapter 31: Animation System
+31.1 Introduction
+Animation adds movement and visual effects to applications.
+31.2 CSS Animation Example
+@keyframes glow {
+    from {
+        opacity: 0.5;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.logo {
+    animation: glow 2s infinite alternate;
+}
+
+31.3 Animation Features
+Transitions
+Keyframes
+Transformations
+Motion effects
+Interactive animations
+31.4 Summary
+The AdaptML animation system can use CSS and JavaScript animation technologies.
+---
+Chapter 32: Component Architecture
+32.1 Introduction
+Components are reusable parts of an application.
+32.2 Example
+<app>
+    <header>
+        <heading>AdaptML</heading>
+    </header>
+
+    <main>
+        <text>Welcome to my application.</text>
+    </main>
+</app>
+
+32.3 Component Benefits
+Reusability
+Separation of concerns
+Easy maintenance
+Better organization
+32.4 Summary
+Component architecture helps developers build larger applications.
+---
+Chapter 33: Security Fundamentals
+33.1 Introduction
+Security protects applications and user information.
+33.2 Important Security Practices
+Validate user input.
+Avoid unsafe HTML insertion.
+Protect authentication credentials.
+Use HTTPS.
+Restrict dangerous operations.
+Handle external data carefully.
+33.3 Example
+const userInput = "<script>alert('test')</script>";
+
+const output = document.createElement("p");
+
+output.textContent = userInput;
+
+document.body.appendChild(output);
+
+Using textContent displays text without interpreting it as HTML.
+33.4 Summary
+Security should be considered throughout AdaptML development.
+---
+Chapter 34: Performance Optimization
+34.1 Introduction
+Performance optimization improves application speed and efficiency.
+34.2 Optimization Techniques
+Reduce unnecessary JavaScript.
+Minimize CSS.
+Optimize images.
+Avoid repeated DOM operations.
+Cache suitable resources.
+Reduce unnecessary rendering.
+34.3 Summary
+Optimization helps applications load and run efficiently.
+---
+Chapter 35: Testing and Validation
+35.1 Introduction
+Testing checks whether AdaptML applications work correctly.
+35.2 Testing Types
+Lexer testing
+Parser testing
+AST testing
+Compiler testing
+Runtime testing
+Browser testing
+35.3 Example
+function add(a, b) {
+    return a + b;
+}
+
+console.assert(add(2, 3) === 5);
+
+35.4 Summary
+Testing improves the quality and reliability of AdaptML software.
+---
+Chapter 36: Package Management
+36.1 Introduction
+Package management organizes dependencies and project information.
+36.2 Example package.json
+{
+    "name": "adaptml",
+    "version": "9.0.0-beta.3",
+    "description": "AdaptML - Adaptive Markup Language",
+    "type": "module",
+    "license": "MIT",
+    "keywords": [
+        "adaptml",
+        "markup-language",
+        "compiler",
+        "parser"
+    ]
+}
+
+36.3 Package Management Features
+Dependency management
+Version control
+Package installation
+Build scripts
+Project configuration
+36.4 Summary
+Package management helps organize AdaptML development projects.
+---
+Chapter 37: Version Management
+37.1 Introduction
+Version management tracks changes and improvements in AdaptML.
+37.2 Semantic Versioning
+Example:
+9.0.0-beta.3
+
+Meaning:
+9: Major version
+0: Minor version
+0: Patch version
+beta.3: Third beta release
+37.3 Release Types
+Alpha
+Beta
+Release Candidate
+Stable
+37.4 Summary
+Version management helps developers track software development progress.
+---
+Chapter 38: GitHub Integration
+38.1 Introduction
+GitHub provides a platform for storing, sharing, and managing source code.
+38.2 AdaptML Repository
+Repository:
+https://github.com/Mohammad123/adaptml
+38.3 Important Git Commands
+git init
+
+git add .
+
+git commit -m "Initial AdaptML release"
+
+git push
+
+38.4 GitHub Features
+Source code hosting
+Version control
+Issues
+Releases
+Documentation
+Collaboration
+38.5 Summary
+GitHub helps developers manage and share AdaptML.
+---
+Chapter 39: Deployment and SEO
+39.1 Introduction
+Deployment makes applications available online.
+SEO stands for Search Engine Optimization.
+39.2 Deployment Options
+GitHub Pages
+Firebase Hosting
+Other static hosting services
+39.3 SEO Example
+<head>
+    <title>AdaptML - Adaptive Markup Language</title>
+
+    <meta name="description"
+          content="AdaptML is an open-source Adaptive Markup Language for structured web development.">
+
+    <meta name="robots"
+          content="index, follow">
+
+    <link rel="canonical"
+          href="https://mohammad123.github.io/adaptml/">
+</head>
+
+39.4 SEO Features
+Page titles
+Meta descriptions
+Canonical URLs
+Sitemap
+Robots.txt
+Search Console verification
+39.5 Summary
+Deployment publishes AdaptML applications, while SEO helps search engines discover their content.
+---
+Chapter 40: Future of AdaptML
+40.1 Introduction
+AdaptML is designed as a custom language ecosystem for structured and adaptive web development.
+Its future development can focus on improving the compiler, runtime, editor, and developer experience.
+40.2 Future Development Goals
+Advanced Lexer
+Advanced Parser
+Improved AST
+Powerful Compiler
+AdaptCore architecture
+Animation support
+Component system
+Routing system
+API integration
+Developer tools
+Code editor
+Live Preview
+Documentation
+Package ecosystem
+Testing framework
+40.3 AdaptML Architecture
+       AdaptML Source
+              |
+              v
+         AML Lexer
+              |
+              v
+         AML Parser
+              |
+              v
+             AST
+              |
+              v
+        AML Compiler
+              |
+              v
+          AdaptCore
+              |
+              v
+       HTML + CSS + JS
+              |
+              v
+        AML Runtime
+              |
+              v
+        Web Browser
+
+40.4 Final Vision
+AdaptML aims to become a simple, powerful, extensible, and developer-friendly programming language for structured and adaptive web development.
+40.5 Final Conclusion
+AdaptML combines custom markup syntax with established web technologies.
+By developing its Lexer, Parser, AST, Compiler, Runtime, Editor, and developer tools, AdaptML can grow into a complete web development ecosystem.
+Project Name: AdaptML
+Full Form: Adaptive Markup Language
+Version: 9.0.0-beta.3
+Language Category: Custom Markup Language
+Output Technologies: HTML, CSS and JavaScript
+Development Goal: Simple, Powerful and Developer-Friendly Web Development.
