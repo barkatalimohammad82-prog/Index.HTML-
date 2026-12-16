@@ -325,3 +325,92 @@ Case sensitivity.
 Project folder structure.
 Basic syntax rules.
 google
+https://www.Chremo9Beta.com
+Version 9.0.0-Beta.3
+Chapter 3: AdaptML Language Syntax and Structure
+3.1 Introduction
+AdaptML is an open-source Adaptive Markup Language designed to make web development simple, structured, flexible, and developer-friendly.
+It uses custom XML-style tags to describe application structure and content.
+3.2 Basic AdaptML Structure
+Every AdaptML application starts with the <adaptml> root element.
+Example:
+<adaptml version="9.0.0-beta.3">
+
+    <app name="My First App">
+
+        <head>
+            <title>My AdaptML App</title>
+        </head>
+
+        <body>
+            <heading>Hello World!</heading>
+            <text>Welcome to AdaptML.</text>
+        </body>
+
+    </app>
+
+</adaptml>
+3.3 Important AdaptML Tags
+Tag
+Purpose
+<adaptml>
+Root element
+<app>
+Application container
+<head>
+Application metadata
+<title>
+Page title
+<body>
+Main content
+<heading>
+Heading text
+<text>
+Paragraph text
+<button>
+Interactive button
+<image>
+Image element
+<footer>
+Footer section
+3.4 Attributes
+Attributes provide additional information to AdaptML elements.
+Example:
+<app
+    name="AdaptML"
+    version="9.0.0-beta.3"
+    status="beta">
+</app>
+3.5 Classes and IDs
+AdaptML supports HTML-style class and ID attributes.
+<heading id="main-title" class="title">
+    Welcome to AdaptML
+</heading>
+3.6 Comments
+Comments help developers explain their code.
+<!-- This is an AdaptML comment -->
+
+<text>Learning AdaptML</text>
+3.7 Compilation
+AdaptML source code passes through these stages:
+AML Lexer – Converts source code into tokens.
+AML Parser – Analyzes the syntax.
+Abstract Syntax Tree (AST) – Creates a structured representation.
+AML Compiler – Converts the AST into output code.
+Runtime – Executes the generated web application.
+3.8 HTML Output
+The example AdaptML code can be compiled into HTML:
+HTML
+<div>
+    <h1>Welcome to AdaptML</h1>
+    <p>Learning Adaptive Markup Language.</p>
+</div>
+3.9 Chapter Summary
+In this chapter, we learned:
+AdaptML basic syntax.
+Root elements and application structure.
+Custom tags and attributes.
+Classes and IDs.
+Comments.
+Lexer, Parser, AST, Compiler, and Runtime.
+HTML output generation.
