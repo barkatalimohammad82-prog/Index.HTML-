@@ -1,5 +1,19 @@
 # Index.HTML-
-.Creative mode
+“Own Your AI” is a strong tagline for an AI product.
+It communicates:
+🔐 Privacy & control — your data, your AI
+🧠 Personalization — AI that adapts to you
+⚡ Independence — less dependence on big platforms
+🛠️ Customization — build and control your own AI
+Brand-style versions
+Own Your AI.
+Own Your AI. Shape Your Future.
+Your AI. Your Data. Your Control.
+Build It. Train It. Own It.
+AI That Belongs to You.
+Create. Control. Own Your AI.
+Your Intelligence. Your AI.
+Own the Intelligence..Creative mode
 . creative core
 .Creative create
 .creaGit Marge
