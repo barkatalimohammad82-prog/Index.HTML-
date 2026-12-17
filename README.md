@@ -14,7 +14,7 @@ AI That Belongs to You.
 Create. Control. Own Your AI.
 Your Intelligence. Your AI.
 Own the Intelligence..Creative mode
-
+www.mate.com
 
 . creative core
 .Creative create
