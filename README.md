@@ -1,4 +1,5 @@
 # Index.HTML-
+https://adapt.com/adapt/com
 “Own Your AI” is a strong tagline for an AI product.
 It communicates:
 🔐 Privacy & control — your data, your AI
@@ -14,6 +15,7 @@ AI That Belongs to You.
 Create. Control. Own Your AI.
 Your Intelligence. Your AI.
 Own the Intelligence..Creative mode
+www.adapt.com
 
 
 . creative core
