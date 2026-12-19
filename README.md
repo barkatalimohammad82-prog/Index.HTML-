@@ -145,6 +145,7 @@ Manages application navigation.
 1.8 Example Output
 AdaptML source:
   https://www.Chremo9Beta.com
+    https://www.coocle.com
 <adaptml>
     <app>
         <heading>Hello World</heading>
