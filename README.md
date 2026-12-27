@@ -804,7 +804,7 @@ document.getElementById("hello")
         alert("Hello from AdaptML!");
     });
 </script>
-
+(www.owen ai.cume)
 15.4 Summary
 Event handling makes applications interactive.
 ---
